@@ -1,0 +1,46 @@
+# Windows one-folder exe on tag v* → zip attached to the GitHub Release
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt -r requirements-dev.txt
+
+      # one-folder (default), not --onefile: three processes would each unpack a onefile bundle
+      - name: Build with PyInstaller
+        run: >
+          pyinstaller
+          --noconfirm
+          --windowed
+          --name mini-seismo-3d
+          main.py
+
+      - name: Zip the app folder
+        shell: pwsh
+        run: |
+          Compress-Archive -Path dist/mini-seismo-3d -DestinationPath mini-seismo-3d-windows.zip
+
+      - name: Attach zip to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: mini-seismo-3d-windows.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

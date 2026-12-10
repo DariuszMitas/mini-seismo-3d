@@ -1,0 +1,11 @@
+# Python venv
+.venv/
+
+# Python / pytest caches
+__pycache__/
+.pytest_cache/
+
+# PyInstaller outputs
+build/
+dist/
+*.spec
