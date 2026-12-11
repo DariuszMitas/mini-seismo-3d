@@ -6,7 +6,7 @@ Three separate Python programs exchange messages and together locate an earthqua
 
 For the detailed as-built description (grid, messages, modules, tests), see [SPEC.md](SPEC.md).
 
-<!-- Placeholder for a ~15 s GIF or video of the app. Insert here, e.g.: ![Mini Seismo 3d](docs/demo.gif) -->
+![Mini Seismo 3d](docs/demo.gif)
 
 ## How it works
 
